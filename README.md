@@ -1,6 +1,6 @@
 # MeshCore Victron, Ruuvi and Shelly BLE Sensor
 
-Firmware for RAK4631, Heltec T114 (without display), and RAK WisMesh Tag that
+Firmware for RAK4631, Heltec RadioCore RC32/RC52, Heltec T114, and RAK WisMesh Tag that
 reads encrypted Victron Instant Readout, Ruuvi RAWv2 and Shelly BLU H&T BTHome
 advertisements and exposes the values as MeshCore Cayenne LPP telemetry.
 It can optionally publish compact status and alarm messages on a private
@@ -18,6 +18,8 @@ The first version supports:
 - Shelly temperature, humidity and battery percentage as Cayenne LPP.
 - Native MeshCore telemetry requests and subscriptions.
 - GPS through MeshCore's existing board support where compatible GPS hardware is present.
+- Explicit GPS and no-GPS builds for RC32, RC52 and T114.
+- An ST7789 display build for T114 showing MeshCore node and radio status.
 - Optional periodic private-channel status, charger/battery alarms and stale-BLE alarms.
 - Reproducible GitHub Actions firmware builds.
 - Tagged GitHub Releases with UF2, Nordic DFU ZIP and HEX downloads.
@@ -40,7 +42,7 @@ default. Do not configure a real advertised location if it must remain private.
 ## Repository model
 
 This is an overlay, not a fork of MeshCore. The build checks out the pinned
-MeshCore commit `75b04ef06def54b348400cb1b138afb6749ffd4f`, applies one small
+MeshCore commit `0ec908371c9e3e6c9244edff323990cfcf794a88`, applies one small
 sensor hook patch, copies in this firmware and builds it with PlatformIO.
 
 See [BUILDING.md](docs/BUILDING.md), [CONFIGURATION.md](docs/CONFIGURATION.md)
@@ -48,11 +50,11 @@ and [HOME_ASSISTANT.md](docs/HOME_ASSISTANT.md).
 
 ## Current status
 
-The decoder host tests pass and all three firmware targets compile. RAK4631 has
-partial hardware validation; Heltec T114 and RAK WisMesh Tag are build-verified
-and still require hardware validation. The Ruuvi path has been validated on
-RAK4631 hardware. Shelly BLU H&T, BMV-712, SmartShunt and the exact charger
-models still require hardware validation before calling them stable.
+The decoder host tests pass and CI builds every declared firmware target. RAK4631
+has partial hardware validation; RC32, RC52, T114 and RAK WisMesh Tag are
+build-verified and still require hardware validation. The Ruuvi path has been
+validated on RAK4631 hardware. Shelly BLU H&T, BMV-712, SmartShunt and the exact
+charger models still require hardware validation before calling them stable.
 
 Do not commit Victron keys or private-channel keys. Keys are saved in the
 internal filesystem and redacted by the CLI, but they are not encrypted

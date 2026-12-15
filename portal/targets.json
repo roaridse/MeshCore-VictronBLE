@@ -2,88 +2,94 @@
   "schemaVersion": 1,
   "packages": [
     {
-      "profile": {
-        "id": "universal-ble",
-        "name": "Universal BLE sensor node"
-      },
-      "board": {
-        "id": "rak4631",
-        "name": "RAK WisBlock RAK4631",
-        "mcu": "nRF52840",
-        "flashMethod": "nrf52-dfu-or-uf2"
-      },
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "rak4631", "name": "RAK WisBlock RAK4631", "mcu": "nRF52840", "flashMethod": "nrf52-dfu-or-uf2" },
       "environment": "RAK_4631_victron_sensor",
       "artifactBaseName": "RAK4631-BLE-Sensor",
       "description": "MeshCore sensor node for Victron Instant Readout, Ruuvi RAWv2, and Shelly BLU H&T.",
-      "features": [
-        "Victron",
-        "Ruuvi",
-        "Shelly",
-        "Cayenne LPP",
-        "Private status channel"
-      ],
+      "features": ["Victron", "Ruuvi", "Shelly", "Cayenne LPP", "Private status channel"],
       "validation": "hardware-partial",
-      "artifacts": {
-        "uf2": "{base}-{version}.uf2",
-        "dfu": "{base}-{version}.zip",
-        "hex": "{base}-{version}.hex"
-      }
+      "artifacts": { "uf2": "{base}-{version}.uf2", "dfu": "{base}-{version}.zip", "hex": "{base}-{version}.hex" }
     },
     {
-      "profile": {
-        "id": "universal-ble",
-        "name": "Universal BLE sensor node"
-      },
-      "board": {
-        "id": "heltec-t114",
-        "name": "Heltec Mesh Node T114 (no display)",
-        "mcu": "nRF52840",
-        "flashMethod": "nrf52-dfu-or-uf2"
-      },
-      "environment": "Heltec_T114_victron_sensor",
-      "artifactBaseName": "Heltec-T114-BLE-Sensor",
-      "description": "MeshCore sensor node for the displayless Heltec T114, with Victron Instant Readout, Ruuvi RAWv2, and Shelly BLU H&T.",
-      "features": [
-        "Victron",
-        "Ruuvi",
-        "Shelly",
-        "Cayenne LPP",
-        "Private status channel"
-      ],
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "heltec-t114-gps", "name": "Heltec Mesh Node T114 + GPS", "mcu": "nRF52840", "flashMethod": "nrf52-dfu-or-uf2" },
+      "environment": "Heltec_T114_victron_sensor_gps",
+      "artifactBaseName": "Heltec-T114-GPS-BLE-Sensor",
+      "description": "Displayless T114 BLE sensor firmware with GPS telemetry.",
+      "features": ["Victron", "Ruuvi", "Shelly", "GPS", "Cayenne LPP", "Private status channel"],
       "validation": "build-only",
-      "artifacts": {
-        "uf2": "{base}-{version}.uf2",
-        "dfu": "{base}-{version}.zip",
-        "hex": "{base}-{version}.hex"
-      }
+      "artifacts": { "uf2": "{base}-{version}.uf2", "dfu": "{base}-{version}.zip", "hex": "{base}-{version}.hex" }
     },
     {
-      "profile": {
-        "id": "universal-ble",
-        "name": "Universal BLE sensor node"
-      },
-      "board": {
-        "id": "rak-wismesh-tag",
-        "name": "RAK WisMesh Tag",
-        "mcu": "nRF52840",
-        "flashMethod": "nrf52-dfu-or-uf2"
-      },
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "heltec-t114-no-gps", "name": "Heltec Mesh Node T114 (no GPS)", "mcu": "nRF52840", "flashMethod": "nrf52-dfu-or-uf2" },
+      "environment": "Heltec_T114_victron_sensor_no_gps",
+      "artifactBaseName": "Heltec-T114-No-GPS-BLE-Sensor",
+      "description": "Displayless T114 BLE sensor firmware without GPS support.",
+      "features": ["Victron", "Ruuvi", "Shelly", "Cayenne LPP", "Private status channel"],
+      "validation": "build-only",
+      "artifacts": { "uf2": "{base}-{version}.uf2", "dfu": "{base}-{version}.zip", "hex": "{base}-{version}.hex" }
+    },
+    {
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "heltec-t114-display-gps", "name": "Heltec Mesh Node T114 + display + GPS", "mcu": "nRF52840", "flashMethod": "nrf52-dfu-or-uf2" },
+      "environment": "Heltec_T114_display_victron_sensor_gps",
+      "artifactBaseName": "Heltec-T114-Display-GPS-BLE-Sensor",
+      "description": "T114 BLE sensor firmware with ST7789 status display and GPS telemetry.",
+      "features": ["Victron", "Ruuvi", "Shelly", "GPS", "ST7789 display", "Cayenne LPP", "Private status channel"],
+      "validation": "build-only",
+      "artifacts": { "uf2": "{base}-{version}.uf2", "dfu": "{base}-{version}.zip", "hex": "{base}-{version}.hex" }
+    },
+    {
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "heltec-rc52-gps", "name": "Heltec RadioCore RC52 + GPS", "mcu": "nRF52840", "flashMethod": "nrf52-dfu-or-uf2" },
+      "environment": "Heltec_RC52_victron_sensor_gps",
+      "artifactBaseName": "Heltec-RC52-GPS-BLE-Sensor",
+      "description": "RadioCore RC52 BLE sensor firmware with GPS telemetry.",
+      "features": ["Victron", "Ruuvi", "Shelly", "GPS", "Cayenne LPP", "Private status channel"],
+      "validation": "build-only",
+      "artifacts": { "uf2": "{base}-{version}.uf2", "dfu": "{base}-{version}.zip", "hex": "{base}-{version}.hex" }
+    },
+    {
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "heltec-rc52-no-gps", "name": "Heltec RadioCore RC52 (no GPS)", "mcu": "nRF52840", "flashMethod": "nrf52-dfu-or-uf2" },
+      "environment": "Heltec_RC52_victron_sensor_no_gps",
+      "artifactBaseName": "Heltec-RC52-No-GPS-BLE-Sensor",
+      "description": "RadioCore RC52 BLE sensor firmware without GPS support.",
+      "features": ["Victron", "Ruuvi", "Shelly", "Cayenne LPP", "Private status channel"],
+      "validation": "build-only",
+      "artifacts": { "uf2": "{base}-{version}.uf2", "dfu": "{base}-{version}.zip", "hex": "{base}-{version}.hex" }
+    },
+    {
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "heltec-rc32-gps", "name": "Heltec RadioCore RC32 + GPS", "mcu": "ESP32-S3", "flashMethod": "esp32-merged-bin" },
+      "environment": "Heltec_RC32_victron_sensor_gps",
+      "artifactBaseName": "Heltec-RC32-GPS-BLE-Sensor",
+      "description": "RadioCore RC32 BLE sensor firmware with GPS telemetry.",
+      "features": ["Victron", "Ruuvi", "Shelly", "GPS", "Cayenne LPP", "Private status channel"],
+      "validation": "build-only",
+      "artifacts": { "bin": "{base}-{version}.bin" }
+    },
+    {
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "heltec-rc32-no-gps", "name": "Heltec RadioCore RC32 (no GPS)", "mcu": "ESP32-S3", "flashMethod": "esp32-merged-bin" },
+      "environment": "Heltec_RC32_victron_sensor_no_gps",
+      "artifactBaseName": "Heltec-RC32-No-GPS-BLE-Sensor",
+      "description": "RadioCore RC32 BLE sensor firmware without GPS support.",
+      "features": ["Victron", "Ruuvi", "Shelly", "Cayenne LPP", "Private status channel"],
+      "validation": "build-only",
+      "artifacts": { "bin": "{base}-{version}.bin" }
+    },
+    {
+      "profile": { "id": "universal-ble", "name": "Universal BLE sensor node" },
+      "board": { "id": "rak-wismesh-tag", "name": "RAK WisMesh Tag", "mcu": "nRF52840", "flashMethod": "nrf52-dfu-or-uf2" },
       "environment": "RAK_WisMesh_Tag_victron_sensor",
       "artifactBaseName": "WisMesh-Tag-BLE-Sensor",
-      "description": "MeshCore sensor node for RAK WisMesh Tag, with Victron Instant Readout, Ruuvi RAWv2, and Shelly BLU H&T.",
-      "features": [
-        "Victron",
-        "Ruuvi",
-        "Shelly",
-        "Cayenne LPP",
-        "Private status channel"
-      ],
+      "description": "WisMesh Tag sensor firmware for Victron, Ruuvi, and Shelly BLE advertisements.",
+      "features": ["Victron", "Ruuvi", "Shelly", "Cayenne LPP", "Private status channel"],
       "validation": "build-only",
-      "artifacts": {
-        "uf2": "{base}-{version}.uf2",
-        "dfu": "{base}-{version}.zip",
-        "hex": "{base}-{version}.hex"
-      }
+      "artifacts": { "uf2": "{base}-{version}.uf2", "dfu": "{base}-{version}.zip", "hex": "{base}-{version}.hex" }
     }
   ]
 }

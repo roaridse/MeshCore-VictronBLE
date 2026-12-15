@@ -663,6 +663,13 @@ void setup() {
   Serial.begin(115200);
   delay(1000);
   board.begin();
+#ifdef DISPLAY_CLASS
+  if (display.begin()) {
+    display.startFrame();
+    display.print("Please wait...");
+    display.endFrame();
+  }
+#endif
   if (!radio_init()) halt();
   fast_rng.begin(radio_driver.getRngSeed());
 
@@ -692,6 +699,10 @@ void setup() {
   command[0] = 0;
   sensors.begin();
   the_mesh.begin(filesystem);
+#ifdef DISPLAY_CLASS
+  ui_task.begin(the_mesh.getNodePrefs(), FIRMWARE_BUILD_DATE,
+                FIRMWARE_VERSION, "< BLE Sensor >");
+#endif
   if (!victron_config.begin(filesystem)) {
     Serial.println("Victron config invalid; defaults loaded");
   }
@@ -739,5 +750,8 @@ void loop() {
   the_mesh.loop();
   sensors.loop();
   victron_scanner.loop();
+#ifdef DISPLAY_CLASS
+  ui_task.loop();
+#endif
   rtc_clock.tick();
 }

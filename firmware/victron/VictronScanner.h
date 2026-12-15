@@ -9,6 +9,10 @@
 
 #ifdef NRF52_PLATFORM
 #include <bluefruit.h>
+#elif defined(ESP32_PLATFORM)
+#include <BLEAdvertisedDevice.h>
+#include <BLEDevice.h>
+#include <BLEScan.h>
 #endif
 
 namespace victron {
@@ -21,7 +25,11 @@ struct DeviceState {
   uint32_t packets = 0;
 };
 
-class Scanner {
+class Scanner
+#ifdef ESP32_PLATFORM
+    : public BLEAdvertisedDeviceCallbacks
+#endif
+{
  public:
   bool begin(ConfigStore* config, ruuvi::Scanner* ruuvi_scanner,
              shelly::Scanner* shelly_scanner);
@@ -40,6 +48,11 @@ class Scanner {
   static Scanner* instance_;
   static void scanCallback(ble_gap_evt_adv_report_t* report);
   void handleReport(ble_gap_evt_adv_report_t* report);
+#elif defined(ESP32_PLATFORM)
+  BLEScan* scan_ = nullptr;
+  void onResult(BLEAdvertisedDevice advertised_device) override;
+  void handleAdvertisement(const uint8_t mac[6], const uint8_t* bytes,
+                           size_t length, int8_t rssi);
 #endif
 };
 

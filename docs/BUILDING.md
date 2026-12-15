@@ -4,8 +4,8 @@
 
 The workflow in `.github/workflows/build.yml` runs the decoder tests, checks
 out the pinned MeshCore revision and builds firmware for all declared boards.
-A completed workflow contains `firmware-rak4631`, `firmware-heltec-t114`, and
-`firmware-rak-wismesh-tag` artifacts.
+A completed workflow contains artifacts for RAK4631, WisMesh Tag, the RC32 and
+RC52 GPS/no-GPS variants, and the T114 GPS/no-GPS/display variants.
 
 Supported portal profiles and boards are declared in `portal/targets.json`.
 Tagged releases generate and upload `portal-manifest.json` alongside the UF2,
@@ -38,11 +38,15 @@ Build it:
 ./scripts/build.sh
 ```
 
-Each target produces Nordic DFU ZIP and HEX files under its build directory:
+The nRF52840 targets produce Nordic DFU ZIP and HEX files under their build
+directories; CI also converts their HEX files to UF2. RC32 produces an ESP32-S3
+merged BIN image with bootloader and partition table included.
 
 ```text
 .build/MeshCore/.pio/build/RAK_4631_victron_sensor/firmware.zip
-.build/MeshCore/.pio/build/Heltec_T114_victron_sensor/firmware.zip
+.build/MeshCore/.pio/build/Heltec_T114_victron_sensor_gps/firmware.zip
+.build/MeshCore/.pio/build/Heltec_RC52_victron_sensor_gps/firmware.zip
+.build/MeshCore/.pio/build/Heltec_RC32_victron_sensor_gps/firmware-merged.bin
 .build/MeshCore/.pio/build/RAK_WisMesh_Tag_victron_sensor/firmware.zip
 ```
 
@@ -81,7 +85,7 @@ one-time token setup is documented in the portal repository under
 `docs/FIRMWARE_AUTOMATION.md`.
 
 The UF2 files use the official nRF52840 family ID `0xADA52840` and the
-SoftDevice 6 application layout used by these three MeshCore board profiles.
+SoftDevice 6 application layout used by the nRF52 MeshCore board profiles.
 Enter the board's UF2 bootloader, then copy only the matching board artifact to
 the mounted bootloader drive. This is an application update; it does not
 install or replace the bootloader.

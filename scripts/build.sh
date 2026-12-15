@@ -18,5 +18,18 @@ cp "${project_dir}/config/platformio.local.ini" "${source_dir}/platformio.local.
 
 pio run -d "${source_dir}" \
   -e RAK_4631_victron_sensor \
-  -e Heltec_T114_victron_sensor \
+  -e Heltec_T114_victron_sensor_gps \
+  -e Heltec_T114_victron_sensor_no_gps \
+  -e Heltec_T114_display_victron_sensor_gps \
+  -e Heltec_RC52_victron_sensor_gps \
+  -e Heltec_RC52_victron_sensor_no_gps \
+  -e Heltec_RC32_victron_sensor_gps \
+  -e Heltec_RC32_victron_sensor_no_gps \
   -e RAK_WisMesh_Tag_victron_sensor
+
+# Produce a single, web-flashable ESP32 image containing the bootloader,
+# partition table, and application at their correct offsets.
+pio run -d "${source_dir}" \
+  -e Heltec_RC32_victron_sensor_gps \
+  -e Heltec_RC32_victron_sensor_no_gps \
+  -t mergebin

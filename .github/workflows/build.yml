@@ -31,12 +31,39 @@ jobs:
           - id: rak4631
             environment: RAK_4631_victron_sensor
             artifact_base: RAK4631-BLE-Sensor
+            platform: nrf52
           - id: heltec-t114
-            environment: Heltec_T114_victron_sensor
-            artifact_base: Heltec-T114-BLE-Sensor
+            environment: Heltec_T114_victron_sensor_gps
+            artifact_base: Heltec-T114-GPS-BLE-Sensor
+            platform: nrf52
+          - id: heltec-t114-no-gps
+            environment: Heltec_T114_victron_sensor_no_gps
+            artifact_base: Heltec-T114-No-GPS-BLE-Sensor
+            platform: nrf52
+          - id: heltec-t114-display
+            environment: Heltec_T114_display_victron_sensor_gps
+            artifact_base: Heltec-T114-Display-GPS-BLE-Sensor
+            platform: nrf52
+          - id: heltec-rc52
+            environment: Heltec_RC52_victron_sensor_gps
+            artifact_base: Heltec-RC52-GPS-BLE-Sensor
+            platform: nrf52
+          - id: heltec-rc52-no-gps
+            environment: Heltec_RC52_victron_sensor_no_gps
+            artifact_base: Heltec-RC52-No-GPS-BLE-Sensor
+            platform: nrf52
+          - id: heltec-rc32
+            environment: Heltec_RC32_victron_sensor_gps
+            artifact_base: Heltec-RC32-GPS-BLE-Sensor
+            platform: esp32
+          - id: heltec-rc32-no-gps
+            environment: Heltec_RC32_victron_sensor_no_gps
+            artifact_base: Heltec-RC32-No-GPS-BLE-Sensor
+            platform: esp32
           - id: rak-wismesh-tag
             environment: RAK_WisMesh_Tag_victron_sensor
             artifact_base: WisMesh-Tag-BLE-Sensor
+            platform: nrf52
     steps:
       - name: Check out this project
         uses: actions/checkout@v4
@@ -45,7 +72,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: meshcore-dev/MeshCore
-          ref: 75b04ef06def54b348400cb1b138afb6749ffd4f
+          ref: 0ec908371c9e3e6c9244edff323990cfcf794a88
           path: meshcore
 
       - name: Prepare firmware overlay
@@ -61,6 +88,7 @@ jobs:
         run: pio run -d meshcore -e "${{ matrix.target.environment }}"
 
       - name: Create and verify UF2
+        if: matrix.target.platform == 'nrf52'
         run: |
           python meshcore/bin/uf2conv/uf2conv.py \
             -f 0xADA52840 \
@@ -69,7 +97,12 @@ jobs:
           python meshcore/bin/uf2conv/uf2conv.py \
             -i "meshcore/.pio/build/${{ matrix.target.environment }}/firmware.uf2"
 
-      - name: Stage release files
+      - name: Create merged ESP32 image
+        if: matrix.target.platform == 'esp32'
+        run: pio run -d meshcore -e "${{ matrix.target.environment }}" -t mergebin
+
+      - name: Stage nRF52 release files
+        if: matrix.target.platform == 'nrf52'
         run: |
           mkdir -p release-files
           cp "meshcore/.pio/build/${{ matrix.target.environment }}/firmware.uf2" \
@@ -78,6 +111,13 @@ jobs:
             "release-files/${{ matrix.target.artifact_base }}.zip"
           cp "meshcore/.pio/build/${{ matrix.target.environment }}/firmware.hex" \
             "release-files/${{ matrix.target.artifact_base }}.hex"
+
+      - name: Stage ESP32 release files
+        if: matrix.target.platform == 'esp32'
+        run: |
+          mkdir -p release-files
+          cp "meshcore/.pio/build/${{ matrix.target.environment }}/firmware-merged.bin" \
+            "release-files/${{ matrix.target.artifact_base }}.bin"
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4

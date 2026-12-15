@@ -2,7 +2,7 @@
 set -euo pipefail
 
 readonly project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-readonly meshcore_commit="75b04ef06def54b348400cb1b138afb6749ffd4f"
+readonly meshcore_commit="0ec908371c9e3e6c9244edff323990cfcf794a88"
 readonly destination="${1:-${project_dir}/.build/MeshCore}"
 
 if [[ -e "${destination}" ]]; then

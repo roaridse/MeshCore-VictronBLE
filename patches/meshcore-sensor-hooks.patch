@@ -1,8 +1,8 @@
 diff --git a/examples/simple_sensor/SensorMesh.h b/examples/simple_sensor/SensorMesh.h
-index 77eead0..1f8be77 100644
+index 2bc108c..782f19c 100644
 --- a/examples/simple_sensor/SensorMesh.h
 +++ b/examples/simple_sensor/SensorMesh.h
-@@ -99,6 +99,10 @@ protected:
+@@ -98,6 +98,10 @@ protected:
    float getAltitude(uint8_t channel) { return getTelemValue(channel, LPP_ALTITUDE); }
    bool  getGPS(uint8_t channel, float& lat, float& lon, float& alt);
  
@@ -14,18 +14,18 @@ index 77eead0..1f8be77 100644
    enum AlertPriority : uint8_t { LOW_PRI_ALERT, HIGH_PRI_ALERT };
  
 diff --git a/examples/simple_sensor/SensorMesh.cpp b/examples/simple_sensor/SensorMesh.cpp
-index a78cc96..90a6a87 100644
+index 64d47b2..1f41a2f 100644
 --- a/examples/simple_sensor/SensorMesh.cpp
 +++ b/examples/simple_sensor/SensorMesh.cpp
-@@ -152,6 +152,7 @@ uint8_t SensorMesh::handleRequest(ClientInfo* from, uint32_t sender_timestamp, u
-     telemetry.addVoltage(TELEM_CHANNEL_SELF, (float)board.getBattMilliVolts() / 1000.0f);
-     // query other sensors -- target specific
-     sensors.querySensors(0xFF & perm_mask, telemetry);  // allow all telemetry permissions for admin or guest
+@@ -219,6 +219,7 @@ uint8_t SensorMesh::handleRequest(ClientInfo* from, uint32_t sender_timestamp, u
+       perm_mask &= ~TELEM_PERM_LOCATION;   // shared read-only password, no location
+     }
+     sensors.querySensors(perm_mask, telemetry);
 +    appendCustomTelemetry(telemetry);
      // TODO: let requester know permissions they have:  telemetry.addPresence(TELEM_CHANNEL_SELF, perms);
      float temperature = board.getMCUTemperature();
      if (!isnan(temperature)) {   // Supported boards with built-in temperature sensor. ESP32-C3 may return NAN
-@@ -258,6 +259,28 @@ void SensorMesh::sendAlert(const ClientInfo* c, Trigger* t) {
+@@ -319,6 +320,28 @@ void SensorMesh::sendAlert(const ClientInfo* c, Trigger* t) {
    t->send_expiry = futureMillis(ALERT_ACK_EXPIRY_MILLIS);
  }
  
@@ -54,7 +54,7 @@ index a78cc96..90a6a87 100644
  void SensorMesh::alertIf(bool condition, Trigger& t, AlertPriority pri, const char* text) {
    if (condition) {
      if (!t.isTriggered() && num_alert_tasks < MAX_CONCURRENT_ALERTS) {
-@@ -1032,6 +1055,7 @@ void SensorMesh::loop() {
+@@ -1129,6 +1152,7 @@ void SensorMesh::loop() {
      telemetry.addVoltage(TELEM_CHANNEL_SELF, (float)board.getBattMilliVolts() / 1000.0f);
      // query other sensors -- target specific
      sensors.querySensors(0xFF, telemetry);  // allow all telemetry permissions

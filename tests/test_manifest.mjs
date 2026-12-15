@@ -8,9 +8,19 @@ const configuredTargets = JSON.parse(await readFile(new URL("../portal/targets.j
 validateTargets(configuredTargets);
 assert.deepEqual(
   configuredTargets.packages.map((target) => target.board.id),
-  ["rak4631", "heltec-t114", "rak-wismesh-tag"]
+  [
+    "rak4631",
+    "heltec-t114-gps",
+    "heltec-t114-no-gps",
+    "heltec-t114-display-gps",
+    "heltec-rc52-gps",
+    "heltec-rc52-no-gps",
+    "heltec-rc32-gps",
+    "heltec-rc32-no-gps",
+    "rak-wismesh-tag"
+  ]
 );
-assert.equal(new Set(configuredTargets.packages.map((target) => target.environment)).size, 3);
+assert.equal(new Set(configuredTargets.packages.map((target) => target.environment)).size, 9);
 
 const root = await mkdtemp(join(tmpdir(), "meshcore-manifest-"));
 const artifacts = join(root, "release-files");
