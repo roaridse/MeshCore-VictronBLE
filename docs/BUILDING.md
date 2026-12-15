@@ -61,8 +61,8 @@ To publish a GitHub Release, first update `FIRMWARE_VERSION` in
 a matching version tag:
 
 ```sh
-git tag -a v0.5.0 -m "v0.5.0"
-git push origin v0.5.0
+git tag -a v0.6.0 -m "v0.6.0"
+git push origin v0.6.0
 ```
 
 A tag beginning with `v` runs the same tests and build before a separate job is
